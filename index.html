@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A practical guide to Kuwait Civil ID status checks, PACI application tracking, card collection information, and common Civil ID questions.">
+<title>Kuwait Civil ID Status: Application Tracking and PACI Guide</title>
+
+<style>
+:root {
+  --forest: #173d32;
+  --green: #39745b;
+  --terracotta: #c56b4c;
+  --peach: #f3c7a8;
+  --cream: #fbf5e9;
+  --paper: #fffdf8;
+  --sage: #dce8d8;
+  --ink: #30443b;
+  --muted: #718078;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: rgba(255,255,255,.25);
+  z-index: 1000;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--peach);
+}
+
+.hero {
+  position: relative;
+  min-height: 520px;
+  padding: 95px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle at 10% 85%, rgba(243,199,168,.2), transparent 27%),
+    radial-gradient(circle at 90% 15%, rgba(220,232,216,.16), transparent 25%),
+    linear-gradient(135deg, #173d32, #39745b);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%;
+  left: -190px;
+  top: -180px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  right: -250px;
+  bottom: -250px;
+}
+
+.hero-content {
+  max-width: 870px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  display: inline-block;
+  padding: 8px 17px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 30px;
+  color: var(--peach);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 25px 0 18px;
+  font-size: clamp(36px, 6vw, 66px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.hero p {
+  max-width: 680px;
+  margin: auto;
+  color: #e8eee7;
+  font-size: 18px;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 13px 25px;
+  border-radius: 6px;
+  background: var(--peach);
+  color: var(--forest);
+  text-decoration: none;
+  font-weight: bold;
+  transition: .25s ease;
+}
+
+.hero-button:hover {
+  transform: translateY(-4px);
+  background: white;
+}
+
+.decor {
+  position: absolute;
+  color: rgba(255,255,255,.6);
+  font-size: 28px;
+  pointer-events: none;
+  animation: gentleFloat 7s ease-in-out infinite;
+}
+
+.decor.one {
+  top: 19%;
+  left: 13%;
+}
+
+.decor.two {
+  top: 30%;
+  right: 13%;
+  animation-delay: 1s;
+}
+
+.decor.three {
+  bottom: 17%;
+  left: 22%;
+  animation-delay: 2s;
+}
+
+.decor.four {
+  bottom: 20%;
+  right: 22%;
+  animation-delay: 3s;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(10deg);
+  }
+}
+
+.intro {
+  max-width: 930px;
+  margin: auto;
+  padding: 75px 24px 45px;
+  font-size: 17px;
+}
+
+.intro a {
+  color: var(--green);
+  font-weight: bold;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.intro strong {
+  color: var(--forest);
+}
+
+.section-heading {
+  max-width: 850px;
+  margin: 25px auto 45px;
+  padding: 0 22px;
+  text-align: center;
+}
+
+.section-heading span {
+  color: var(--terracotta);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  margin: 9px 0;
+  color: var(--forest);
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.25;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+.story {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 24px 55px;
+}
+
+.story-card {
+  position: sticky;
+  top: 75px;
+  min-height: 410px;
+  margin-bottom: 50px;
+}
+
+.card-inner {
+  min-height: 410px;
+  padding: clamp(28px, 5vw, 55px);
+  border: 1px solid rgba(23,61,50,.08);
+  border-radius: 20px;
+  box-shadow: 0 18px 55px rgba(23,61,50,.12);
+  transform-origin: top center;
+  transition: transform .2s ease;
+}
+
+.story-card:nth-child(1) .card-inner {
+  background: #e5eee0;
+}
+
+.story-card:nth-child(2) .card-inner {
+  background: #f8e7d9;
+}
+
+.story-card:nth-child(3) .card-inner {
+  background: #e9eee4;
+}
+
+.story-card:nth-child(4) .card-inner {
+  background: #f2e4d5;
+}
+
+.story-card:nth-child(5) .card-inner {
+  background: #e0eade;
+}
+
+.story-card:nth-child(6) .card-inner {
+  background: #f7e9dc;
+}
+
+.card-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: var(--forest);
+  color: white;
+  font-weight: bold;
+}
+
+.card-inner h2 {
+  margin: 0 0 17px;
+  color: var(--forest);
+  font-size: clamp(25px, 4vw, 35px);
+  line-height: 1.25;
+}
+
+.card-inner p {
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+.card-inner h3 {
+  margin: 23px 0 9px;
+  color: var(--green);
+  font-size: 19px;
+}
+
+.highlight {
+  margin-top: 20px;
+  padding: 17px 20px;
+  border-left: 4px solid var(--terracotta);
+  border-radius: 5px;
+  background: rgba(255,255,255,.7);
+}
+
+.steps {
+  padding-left: 24px;
+}
+
+.steps li {
+  margin: 9px 0;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.topic-box {
+  padding: 18px;
+  border-radius: 11px;
+  background: rgba(255,255,255,.72);
+}
+
+.topic-box strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--green);
+}
+
+.topic-box p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.faq {
+  max-width: 900px;
+  margin: 30px auto 80px;
+  padding: 0 24px;
+}
+
+.faq h2 {
+  margin-bottom: 35px;
+  color: var(--forest);
+  text-align: center;
+  font-size: 35px;
+}
+
+.faq-item {
+  margin-bottom: 14px;
+  padding: 21px 23px;
+  border: 1px solid #e6e1d5;
+  border-radius: 11px;
+  background: var(--paper);
+}
+
+.faq-item h3 {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: 18px;
+}
+
+.faq-item p {
+  margin: 0;
+}
+
+.cta {
+  margin: 0 20px 75px;
+  padding: 60px 25px;
+  border-radius: 20px;
+  background: linear-gradient(125deg, var(--forest), var(--green));
+  color: white;
+  text-align: center;
+}
+
+.cta h2 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4vw, 39px);
+}
+
+.cta p {
+  max-width: 670px;
+  margin: 0 auto 24px;
+  color: #e4eee5;
+}
+
+.cta a {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 6px;
+  background: var(--peach);
+  color: var(--forest);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+footer {
+  padding: 26px 20px;
+  background: #122d25;
+  color: #dce9df;
+  text-align: center;
+  font-size: 13px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 650px) {
+  .hero {
+    min-height: 430px;
+    padding: 80px 20px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .intro {
+    padding-top: 48px;
+  }
+
+  .story {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .story-card {
+    top: 58px;
+    min-height: 470px;
+    margin-bottom: 35px;
+  }
+
+  .card-inner {
+    min-height: 470px;
+    padding: 25px 20px;
+  }
+
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq h2 {
+    font-size: 29px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<header class="hero">
+  <div class="decor one">✧</div>
+  <div class="decor two">◇</div>
+  <div class="decor three">✦</div>
+  <div class="decor four">○</div>
+
+  <div class="hero-content">
+    <span class="hero-label">Kuwait Identity Guide</span>
+    <h1>Know Where Your Civil ID Application Stands</h1>
+    <p>
+      A helpful introduction to PACI card inquiries, application progress, collection information, and the details every applicant should understand.
+    </p>
+    <a href="#guide" class="hero-button">Explore the Guide</a>
+  </div>
+</header>
+
+<main>
+
+<section class="intro reveal">
+  <p>
+    A Civil ID is an essential identification document for people living in Kuwait. It is connected with many everyday administrative activities, which makes receiving a new card or completing a renewal an important task. After submitting an application, applicants naturally want to know whether the card is still being processed or whether it is ready for the next stage.
+  </p>
+
+  <p>
+    This <a href="https://checkcivilidstatus.com/" target="_blank" rel="noopener noreferrer">Kuwait Civil id status</a> guide explores how people can follow their card applications and understand the information provided through official services. It also explains the difference between checking card readiness and checking the validity of an existing identification document.
+  </p>
+
+  <p>
+    The Public Authority for Civil Information, commonly known as PACI, manages Kuwait's Civil ID services. Its official inquiry channels provide information about card readiness and collection arrangements. Understanding how these services work can help applicants prepare their details and avoid unnecessary visits.
+  </p>
+</section>
+
+<section class="section-heading reveal" id="guide">
+  <span>From application to collection</span>
+  <h2>A Practical Guide to Managing Your Civil ID Inquiry</h2>
+  <p>Learn about the process through six useful topics.</p>
+</section>
+
+<section class="story">
+
+  <article class="story-card reveal">
+    <div class="card-inner">
+      <span class="card-number">01</span>
+      <h2>Understand the Different Stages of a Civil ID Request</h2>
+
+      <p>
+        A Civil ID application involves more than submitting a form. Depending on the type of request, the relevant information may need to be reviewed, verified, processed, and prepared before a physical card becomes available.
+      </p>
+
+      <p>
+        First-time registration and renewal requests can involve different administrative requirements. Applicants should therefore keep their transaction receipts and follow the instructions associated with their specific application.
+      </p>
+
+      <p>
+        An online inquiry gives you a way to review available card information without assuming that the process has already finished. It can help you understand whether further waiting or another action may be necessary.
+      </p>
+
+      <div class="highlight">
+        **Important:** A submitted application and a completed card issuance are separate stages. Always check the latest information provided by PACI.
+      </div>
+    </div>
+  </article>
+
+  <article class="story-card reveal">
+    <div class="card-inner">
+      <span class="card-number">02</span>
+      <h2>Know Which Information to Keep Ready</h2>
+
+      <p>
+        Preparing the correct reference details before opening an inquiry can make the process easier. Depending on the service, PACI may request a Civil ID number or an envelope number associated with the application.
+      </p>
+
+      <div class="topic-grid">
+        <div class="topic-box">
+          <strong>Civil ID Number</strong>
+          <p>The personal identification number associated with your Civil ID record. Enter it carefully when requested.</p>
+        </div>
+
+        <div class="topic-box">
+          <strong>Envelope Number</strong>
+          <p>A reference associated with an application or transaction receipt. Keep the original receipt available.</p>
+        </div>
+
+        <div class="topic-box">
+          <strong>Application Receipt</strong>
+          <p>A useful record of your transaction that can help when reviewing or discussing an application.</p>
+        </div>
+
+        <div class="topic-box">
+          <strong>Official Notifications</strong>
+          <p>Messages from the responsible authority may contain instructions or information about the next step.</p>
+        </div>
+      </div>
+
+      <p>
+        Never guess a reference number. If you are unsure which information is required, check the instructions displayed by the official inquiry service.
+      </p>
+    </div>
+  </article>
+
+  <article class="story-card reveal">
+    <div class="card-inner">
+      <span class="card-number">03</span>
+      <h2>Use the Official PACI Card Status Service</h2>
+
+      <p>
+        PACI provides an online service for checking Civil ID readiness and related collection information. This is the appropriate starting point when you want to know whether a newly issued or renewed card has reached the collection stage.
+      </p>
+
+      <h3>How to approach the inquiry</h3>
+
+      <ol class="steps">
+        <li>Open the official PACI e-services portal.</li>
+        <li>Locate the Civil Card Services section.</li>
+        <li>Select the Card Status inquiry.</li>
+        <li>Enter the Civil ID number or envelope number requested by the service.</li>
+        <li>Check the information before submitting your inquiry.</li>
+        <li>Read the result and follow any instructions displayed.</li>
+      </ol>
+
+      <p>
+        You can also consult the <a href="https://www.e.gov.kw/sites/kgoEnglish/Pages/eServices/PACI/CivilIDStatus.aspx" target="_blank" rel="noopener noreferrer">Kuwait Government Online Civil ID Status service</a> for its published service description.
+      </p>
+
+      <div class="highlight">
+        Use <a href="https://services.paci.gov.kw/" target="_blank" rel="noopener noreferrer">PACI E-Services</a> to verify your actual card information. Independent guides cannot access or modify private government records.
+      </div>
+    </div>
+  </article>
+
+  <article class="story-card reveal">
+    <div class="card-inner">
+      <span class="card-number">04</span>
+      <h2>Understand What the Inquiry Can Tell You</h2>
+
+      <p>
+        The main purpose of a card-status inquiry is to provide information about readiness and collection. Kuwait Government Online describes the service as allowing users to check whether their Civil ID is ready, along with the machine number and collection location.
+      </p>
+
+      <h3>Possible situations to understand</h3>
+
+      <div class="topic-grid">
+        <div class="topic-box">
+          <strong>Still Processing</strong>
+          <p>The card has not yet reached the final collection stage. Review official updates when available.</p>
+        </div>
+
+        <div class="topic-box">
+          <strong>Ready for Collection</strong>
+          <p>The inquiry indicates that the card is ready. Check the collection location and instructions.</p>
+        </div>
+
+        <div class="topic-box">
+          <strong>Additional Action Needed</strong>
+          <p>Review any official notification or instruction connected with your application.</p>
+        </div>
+
+        <div class="topic-box">
+          <strong>Record Not Found</strong>
+          <p>Check your reference details and confirm that the application was successfully submitted.</p>
+        </div>
+      </div>
+
+      <p>
+        These are general descriptions of common situations, not a guaranteed list of exact PACI result messages. Follow the wording displayed by the official service.
+      </p>
+    </div>
+  </article>
+
+  <article class="story-card reveal">
+    <div class="card-inner">
+      <span class="card-number">05</span>
+      <h2>Plan Ahead When Your Card Becomes Ready</h2>
+
+      <p>
+        Finding out that a Civil ID is ready is an important milestone, but applicants should still review the collection instructions before travelling. The official inquiry can provide information about the card's readiness, machine number, and collection location.
+      </p>
+
+      <p>
+        Use the location associated with your own transaction rather than assuming that every card is collected from the same branch. If a machine number or other collection instruction appears, keep that information available when arranging your visit.
+      </p>
+
+      <h3>Before leaving home</h3>
+
+      <ol class="steps">
+        <li>Confirm that the official result indicates readiness.</li>
+        <li>Review the assigned collection location.</li>
+        <li>Check current branch information through PACI.</li>
+        <li>Keep relevant application details available.</li>
+        <li>Follow the instructions provided for your card.</li>
+      </ol>
+
+      <div class="highlight">
+        Do not assume that a ready status automatically means home delivery has been arranged. Follow the collection or delivery options currently confirmed by PACI.
+      </div>
+    </div>
+  </article>
+
+  <article class="story-card reveal">
+    <div class="card-inner">
+      <span class="card-number">06</span>
+      <h2>Handle Delays and Online Problems Carefully</h2>
+
+      <p>
+        Sometimes an inquiry may not display the expected result. A typing mistake, incomplete transaction, technical issue, or application that needs further review can make the process confusing.
+      </p>
+
+      <h3>Take a careful troubleshooting approach</h3>
+
+      <p>
+        Start by checking the reference number against your original receipt. Make sure you selected Card Status rather than a different service, such as Card Validity or Card Renewal. If the official website is temporarily unavailable, try again later.
+      </p>
+
+      <p>
+        When the result remains unclear, contact PACI through its official support channels. Explain the situation and keep your transaction information ready. Avoid paying again or submitting a duplicate request unless the responsible authority specifically instructs you to do so.
+      </p>
+
+      <div class="highlight">
+        An unavailable page or missing result is not proof that an application has been rejected. Ask PACI to clarify your individual record.
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<section class="faq reveal">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3>How can I check my Kuwait Civil ID status?</h3>
+    <p>Visit the official PACI e-services portal, find the Card Status inquiry, enter the requested reference information, and review the result.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>What details may be needed for the inquiry?</h3>
+    <p>The service may ask for your Civil ID number or the envelope number associated with your application. Use the information requested on the official page.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>What information does the official status service provide?</h3>
+    <p>Kuwait Government Online describes the service as providing card readiness, machine number, and the location for card collection.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Is Civil ID status different from Civil ID validity?</h3>
+    <p>Yes. Status inquiries concern the card's readiness and collection information, while validity inquiries concern an existing card's validity.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>What should I do if the result is not available?</h3>
+    <p>Verify your reference information, confirm your application was submitted, and contact PACI if the official inquiry continues to show an unclear result.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Can I collect my card from any PACI location?</h3>
+    <p>Do not assume that every location handles every collection. Review the location and instructions displayed through the official inquiry.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Can an independent website change my Civil ID application?</h3>
+    <p>No. Independent websites can provide general explanations, but only the responsible government authority can access and update official application records.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Is Civil ID status the same as residency status?</h3>
+    <p>No. Civil ID card processing and residency or immigration records are different administrative matters. Use the appropriate government service for each inquiry.</p>
+  </div>
+</section>
+
+<section class="cta reveal">
+  <h2>Stay Organized Throughout Your Civil ID Process</h2>
+  <p>
+    Keep your application reference safe, understand the correct inquiry service, and verify card readiness through authorized Kuwait government channels.
+  </p>
+  <a href="https://services.paci.gov.kw/" target="_blank" rel="noopener noreferrer">Visit Official PACI Services</a>
+</section>
+
+</main>
+
+<footer>
+  <p>This article is an independent informational resource and is not affiliated with PACI or the Kuwait government.</p>
+  <p>Always verify personal records and application instructions through authorized government services.</p>
+</footer>
+
+<script>
+const progressFill = document.getElementById("progressFill");
+const cards = document.querySelectorAll(".story-card");
+const revealItems = document.querySelectorAll(".reveal");
+
+let frameRequested = false;
+
+function updatePage() {
+  const totalHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const currentScroll = window.scrollY;
+
+  const percentage = totalHeight > 0
+    ? (currentScroll / totalHeight) * 100
+    : 0;
+
+  progressFill.style.width = percentage + "%";
+
+  cards.forEach((card, index) => {
+    const inner = card.querySelector(".card-inner");
+    const rect = card.getBoundingClientRect();
+
+    const distance = Math.max(0, 75 - rect.top);
+    const scale = Math.max(0.92, 1 - distance / 1900);
+
+    if (index !== cards.length - 1) {
+      inner.style.transform = `scale(${scale})`;
+    }
+  });
+
+  frameRequested = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!frameRequested) {
+    requestAnimationFrame(updatePage);
+    frameRequested = true;
+  }
+}, { passive: true });
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+revealItems.forEach(item => observer.observe(item));
+
+updatePage();
+</script>
+
+</body>
+</html>
